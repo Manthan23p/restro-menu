@@ -1,0 +1,17 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Uploaded images and other runtime data
+App_Data/
+
+# IDE / OS
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+
+# Test results
+TestResults/

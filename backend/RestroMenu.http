@@ -1,0 +1,78 @@
+# Sample requests (Visual Studio / VS Code REST Client). Start the API first: dotnet run
+@RestroMenu_HostAddress = http://localhost:5080
+# A table's QR token: Admin → Tables & QR codes, or GET /api/admin/tables after signing in.
+@TableToken = paste-a-table-token-here
+
+### Health
+GET {{RestroMenu_HostAddress}}/api/health
+
+### Sign in — the admin token (Admin:Token in appsettings.json) or a staff member's token.
+### The response sets the rm_admin cookie, which the client reuses for the staff requests below.
+POST {{RestroMenu_HostAddress}}/api/admin/auth/login
+Content-Type: application/json
+
+{ "token": "manthan-patel" }
+
+### First-run setup (admin, once): creates tables 1..N, each with its own QR token, and opens the menu
+POST {{RestroMenu_HostAddress}}/api/admin/setup
+Content-Type: application/json
+
+{ "restaurantName": "My Restaurant", "tableCount": 8, "currencySymbol": "₹", "taxPercent": 5 }
+
+### Tables with their QR tokens (admin)
+GET {{RestroMenu_HostAddress}}/api/admin/tables
+
+### Customer menu (409 menu_not_ready until setup is done)
+GET {{RestroMenu_HostAddress}}/api/menu
+
+### The table behind a QR code
+GET {{RestroMenu_HostAddress}}/api/tables/{{TableToken}}
+
+### Place an order for that table
+POST {{RestroMenu_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "tableToken": "{{TableToken}}",
+  "items": [ { "menuItemId": 1, "quantity": 2 } ],
+  "note": "less spicy"
+}
+
+### The table's "My orders" with kitchen progress
+GET {{RestroMenu_HostAddress}}/api/tables/{{TableToken}}/orders
+
+### Switch on a staff screen (admin): role Cashier, Kitchen or Waiter. Its sign-in link: http://localhost:3000/{token}
+PUT {{RestroMenu_HostAddress}}/api/admin/staff/roles/Kitchen
+Content-Type: application/json
+
+{ "token": "kitchen-2026" }
+
+### Kitchen: orders to cook
+GET {{RestroMenu_HostAddress}}/api/admin/kitchen/orders
+
+### Kitchen: accept an order (New -> Preparing)
+POST {{RestroMenu_HostAddress}}/api/admin/kitchen/orders/1/accept
+
+### Kitchen: mark an order ready
+POST {{RestroMenu_HostAddress}}/api/admin/kitchen/orders/1/ready
+
+### Waiter: orders ready to serve
+GET {{RestroMenu_HostAddress}}/api/admin/waiter/orders
+
+### Waiter: take an order to the table (Ready -> Taken)
+POST {{RestroMenu_HostAddress}}/api/admin/waiter/orders/1/take
+
+### Waiter: mark an order served
+POST {{RestroMenu_HostAddress}}/api/admin/waiter/orders/1/served
+
+### Cashier: today's list (active bills + bills closed today)
+GET {{RestroMenu_HostAddress}}/api/admin/bills/today
+
+### Cashier: active bills (preparingCount > 0 means finalizing is still blocked)
+GET {{RestroMenu_HostAddress}}/api/admin/bills/active
+
+### Cashier: finalize a bill — id and version from GET /api/admin/bills/{id}
+POST {{RestroMenu_HostAddress}}/api/admin/bills/1/finalize
+Content-Type: application/json
+
+{ "discountType": "None", "discountValue": 0, "paymentMethod": "Cash", "expectedVersion": null }

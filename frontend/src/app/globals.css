@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens
+   - Admin UI uses Tailwind's neutral palette + an orange brand accent.
+   - The customer menu reads every colour/font from --m-* variables that
+     each [data-theme] block below defines. Utilities: bg-m-page, text-m-muted …
+------------------------------------------------------------------- */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Courier New", Courier, ui-monospace, "Cascadia Mono", "Consolas", monospace;
+
+  --color-m-bg: var(--m-bg);
+  --color-m-page: var(--m-page);
+  --color-m-surface: var(--m-surface);
+  --color-m-surface-2: var(--m-surface-2);
+  --color-m-text: var(--m-text);
+  --color-m-muted: var(--m-muted);
+  --color-m-border: var(--m-border);
+  --color-m-accent: var(--m-accent);
+  --color-m-accent-contrast: var(--m-accent-contrast);
+  --color-m-accent-soft: var(--m-accent-soft);
+  --color-m-accent-2: var(--m-accent-2);
+
+  --font-m-heading: var(--m-heading-font);
+  --font-m-body: var(--m-body-font);
+  --radius-m: var(--m-radius);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #18181b;
+  background: #fafafa;
+}
+
+/* ---------------- Theme 1: Modern Minimal ---------------- */
+[data-theme="modern-minimal"] {
+  --m-bg: #ececee;
+  --m-page: #ffffff;
+  --m-surface: #ffffff;
+  --m-surface-2: #f4f4f5;
+  --m-text: #18181b;
+  --m-muted: #6b6b74;
+  --m-border: #e4e4e7;
+  --m-accent: #18181b;
+  --m-accent-contrast: #ffffff;
+  --m-accent-soft: #f4f4f5;
+  --m-accent-2: #16a34a;
+  --m-heading-font: var(--font-inter);
+  --m-body-font: var(--font-inter);
+  --m-radius: 14px;
+  --m-heading-weight: 650;
+  --m-heading-tracking: -0.025em;
+  --m-page-texture: none;
+  --m-page-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 40px -12px rgb(0 0 0 / 0.12);
+}
+
+/* ---------------- Theme 2: Premium Dark ---------------- */
+[data-theme="premium-dark"] {
+  color-scheme: dark;
+  --m-bg: #050505;
+  --m-page: #0e0e10;
+  --m-surface: #151517;
+  --m-surface-2: #1d1d20;
+  --m-text: #f5f0e6;
+  --m-muted: #a8a293;
+  --m-border: #2e2a22;
+  --m-accent: #d4af37;
+  --m-accent-contrast: #141414;
+  --m-accent-soft: rgb(212 175 55 / 0.12);
+  --m-accent-2: #e8cf7a;
+  --m-heading-font: var(--font-playfair);
+  --m-body-font: var(--font-inter);
+  --m-radius: 6px;
+  --m-heading-weight: 600;
+  --m-heading-tracking: 0.01em;
+  --m-page-texture: radial-gradient(120% 60% at 100% 0%, rgb(212 175 55 / 0.10), transparent 60%),
+    radial-gradient(80% 50% at 0% 100%, rgb(212 175 55 / 0.06), transparent 60%);
+  --m-page-shadow: 0 0 0 1px rgb(212 175 55 / 0.18), 0 30px 60px -20px rgb(0 0 0 / 0.8);
+}
+
+/* ---------------- Theme 3: Classic Restaurant ---------------- */
+[data-theme="classic-restaurant"] {
+  --m-bg: #e6dbc2;
+  --m-page: #fbf6ea;
+  --m-surface: #fffaf0;
+  --m-surface-2: #f3ead6;
+  --m-text: #3b2a1a;
+  --m-muted: #7a6650;
+  --m-border: #d9c9a8;
+  --m-accent: #7b2d26;
+  --m-accent-contrast: #fff8ec;
+  --m-accent-soft: #f4e4d2;
+  --m-accent-2: #a0782c;
+  --m-heading-font: var(--font-cormorant);
+  --m-body-font: var(--font-lora);
+  --m-radius: 4px;
+  --m-heading-weight: 700;
+  --m-heading-tracking: 0.02em;
+  --m-page-texture: radial-gradient(circle at 20% 20%, rgb(160 120 44 / 0.06) 0, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgb(123 45 38 / 0.05) 0, transparent 45%),
+    repeating-linear-gradient(0deg, rgb(59 42 26 / 0.018) 0 1px, transparent 1px 3px);
+  --m-page-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 20px 50px -20px rgb(59 42 26 / 0.45);
+}
+
+/* ---------------- Theme 4: Royal Heritage ---------------- */
+[data-theme="royal-heritage"] {
+  color-scheme: dark;
+  --m-bg: #24060d;
+  --m-page: #3d0c18;
+  --m-surface: #4a111f;
+  --m-surface-2: #5a1a29;
+  --m-text: #fbeed5;
+  --m-muted: #d9b99a;
+  --m-border: #7a3140;
+  --m-accent: #f0b23a;
+  --m-accent-contrast: #2a0810;
+  --m-accent-soft: rgb(240 178 58 / 0.14);
+  --m-accent-2: #ff8a3d;
+  --m-heading-font: var(--font-cormorant);
+  --m-body-font: var(--font-lora);
+  --m-radius: 10px;
+  --m-heading-weight: 700;
+  --m-heading-tracking: 0.03em;
+  --m-page-texture: radial-gradient(90% 45% at 50% 0%, rgb(240 178 58 / 0.16), transparent 65%),
+    radial-gradient(70% 40% at 50% 100%, rgb(255 138 61 / 0.10), transparent 70%),
+    repeating-linear-gradient(45deg, rgb(240 178 58 / 0.035) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgb(240 178 58 / 0.035) 0 2px, transparent 2px 14px);
+  --m-page-shadow: 0 0 0 1px rgb(240 178 58 / 0.35), 0 0 0 5px #3d0c18, 0 0 0 6px rgb(240 178 58 / 0.2), 0 30px 60px -20px rgb(0 0 0 / 0.75);
+}
+
+/* ---------------- Theme 5: Coastal Breeze ---------------- */
+[data-theme="coastal-breeze"] {
+  --m-bg: #cfe9f1;
+  --m-page: #f3fafc;
+  --m-surface: #ffffff;
+  --m-surface-2: #e2f3f7;
+  --m-text: #0f3447;
+  --m-muted: #547587;
+  --m-border: #c8e3ec;
+  --m-accent: #0e8fa8;
+  --m-accent-contrast: #ffffff;
+  --m-accent-soft: #dcf2f6;
+  --m-accent-2: #ff7a59;
+  --m-heading-font: var(--font-nunito);
+  --m-body-font: var(--font-nunito);
+  --m-radius: 26px;
+  --m-heading-weight: 800;
+  --m-heading-tracking: -0.01em;
+  --m-page-texture: radial-gradient(70% 40% at 100% 0%, rgb(14 143 168 / 0.14), transparent 70%),
+    radial-gradient(60% 35% at 0% 100%, rgb(255 122 89 / 0.10), transparent 70%),
+    repeating-radial-gradient(ellipse 140% 30px at 50% 100%, rgb(14 143 168 / 0.045) 0 2px, transparent 2px 30px);
+  --m-page-shadow: 0 24px 50px -24px rgb(15 52 71 / 0.4);
+}
+
+/* ---------------- Theme 6: Rustic Café ---------------- */
+[data-theme="rustic-cafe"] {
+  --m-bg: #cdb594;
+  --m-page: #f1e4cf;
+  --m-surface: #f8eedc;
+  --m-surface-2: #e7d5b8;
+  --m-text: #3a2718;
+  --m-muted: #7b6149;
+  --m-border: #d3bc98;
+  --m-accent: #a4541f;
+  --m-accent-contrast: #fff6e8;
+  --m-accent-soft: #ecd6ba;
+  --m-accent-2: #5f7a3a;
+  --m-heading-font: var(--font-lora);
+  --m-body-font: var(--font-inter);
+  --m-radius: 10px;
+  --m-heading-weight: 700;
+  --m-heading-tracking: -0.005em;
+  --m-page-texture: repeating-linear-gradient(90deg, rgb(58 39 24 / 0.028) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(0deg, rgb(58 39 24 / 0.02) 0 1px, transparent 1px 7px),
+    radial-gradient(60% 40% at 0% 0%, rgb(164 84 31 / 0.10), transparent 70%),
+    radial-gradient(60% 40% at 100% 100%, rgb(95 122 58 / 0.08), transparent 70%);
+  --m-page-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 22px 48px -22px rgb(58 39 24 / 0.55);
+}
+
+/* The four flat themes below use plain colours only: no textures, gradients or soft shadows. */
+
+/* ---------------- Theme 7: Plain Paper ---------------- */
+[data-theme="plain-paper"] {
+  --m-bg: #dcdcdc;
+  --m-page: #ffffff;
+  --m-surface: #ffffff;
+  --m-surface-2: #f2f2f2;
+  --m-text: #111111;
+  --m-muted: #5c5c5c;
+  --m-border: #111111;
+  --m-accent: #111111;
+  --m-accent-contrast: #ffffff;
+  --m-accent-soft: #ececec;
+  --m-accent-2: #111111;
+  --m-heading-font: var(--font-mono);
+  --m-body-font: var(--font-mono);
+  --m-radius: 0px;
+  --m-heading-weight: 700;
+  --m-heading-tracking: 0.04em;
+  --m-page-texture: none;
+  --m-page-shadow: 0 0 0 2px #111111;
+}
+
+/* ---------------- Theme 8: Chalkboard ---------------- */
+[data-theme="chalkboard"] {
+  color-scheme: dark;
+  --m-bg: #5b4129;
+  --m-page: #23402f;
+  --m-surface: #23402f;
+  --m-surface-2: #2b4c39;
+  --m-text: #f4f1e6;
+  --m-muted: #b9c7b6;
+  --m-border: #6f8a76;
+  --m-accent: #ffd84d;
+  --m-accent-contrast: #1c3325;
+  --m-accent-soft: #2f5440;
+  --m-accent-2: #ff9d9d;
+  --m-heading-font: var(--font-hand);
+  --m-body-font: var(--font-hand);
+  --m-radius: 4px;
+  --m-heading-weight: 400;
+  --m-heading-tracking: 0.02em;
+  --m-page-texture: none;
+  --m-page-shadow: 0 0 0 10px #8a6239;
+}
+[data-theme="chalkboard"] .menu-root,
+[data-theme="chalkboard"].menu-root {
+  font-size: 1.08rem; /* hand lettering reads smaller */
+}
+
+/* ---------------- Theme 9: Ocean Block ---------------- */
+[data-theme="ocean-block"] {
+  color-scheme: dark;
+  --m-bg: #0f2f73;
+  --m-page: #1746a2;
+  --m-surface: #1f55bd;
+  --m-surface-2: #2a62cf;
+  --m-text: #ffffff;
+  --m-muted: #c9d8f5;
+  --m-border: #4f7fdd;
+  --m-accent: #ffd23f;
+  --m-accent-contrast: #0f2f73;
+  --m-accent-soft: #2a62cf;
+  --m-accent-2: #ffd23f;
+  --m-heading-font: var(--font-inter);
+  --m-body-font: var(--font-inter);
+  --m-radius: 0px;
+  --m-heading-weight: 800;
+  --m-heading-tracking: -0.02em;
+  --m-page-texture: none;
+  --m-page-shadow: none;
+}
+
+/* ---------------- Theme 10: Sunny Poster ---------------- */
+[data-theme="sunny-poster"] {
+  --m-bg: #f2c500;
+  --m-page: #ffd60a;
+  --m-surface: #ffe45c;
+  --m-surface-2: #fff0a3;
+  --m-text: #111111;
+  --m-muted: #4a4000;
+  --m-border: #111111;
+  --m-accent: #111111;
+  --m-accent-contrast: #ffd60a;
+  --m-accent-soft: #fff0a3;
+  --m-accent-2: #d62828;
+  --m-heading-font: var(--font-poppins);
+  --m-body-font: var(--font-poppins);
+  --m-radius: 0px;
+  --m-heading-weight: 800;
+  --m-heading-tracking: -0.01em;
+  --m-page-texture: none;
+  --m-page-shadow: none;
+}
+[data-theme="sunny-poster"] .menu-page article {
+  border-width: 3px; /* thick poster outlines */
+}
+
+.menu-root {
+  background: var(--m-bg);
+  color: var(--m-text);
+  font-family: var(--m-body-font);
+}
+
+.menu-page {
+  background-color: var(--m-page);
+  background-image: var(--m-page-texture);
+  box-shadow: var(--m-page-shadow);
+}
+
+.menu-heading {
+  font-family: var(--m-heading-font);
+  font-weight: var(--m-heading-weight);
+  letter-spacing: var(--m-heading-tracking);
+}
+
+/* Classic menu dotted leader between item name and price */
+.dot-leader {
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted color-mix(in oklab, var(--m-muted) 55%, transparent);
+  transform: translateY(-0.3em);
+}
+
+/* Spine shadow along the left edge of a menu page (book feel) */
+.page-spine::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 28px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.04) 40%, transparent);
+  z-index: 5;
+}
+[data-theme="premium-dark"] .page-spine::before,
+[data-theme="royal-heritage"] .page-spine::before {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.15) 40%, transparent);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--m-muted, #a1a1aa) 40%, transparent) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Admin floor plan: a soft floor, with one dot per block while arranging. */
+.floor-surface {
+  background-color: #f6f5f2;
+}
+.floor-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.16) 1px, transparent 1.5px);
+}
+
+/* Flat themes have no book-spine shading. */
+[data-theme="plain-paper"] .page-spine::before,
+[data-theme="chalkboard"] .page-spine::before,
+[data-theme="ocean-block"] .page-spine::before,
+[data-theme="sunny-poster"] .page-spine::before {
+  display: none;
+}
